@@ -1,255 +1,200 @@
-# Compresso - File Compression Web Application
+# Compresso
 
-A full-stack web application that allows users to upload files and apply various data compression algorithms including Huffman Coding, Run-Length Encoding (RLE), and LZ77. The application provides detailed compression statistics, visualization, and the ability to download processed files.
+Compresso is a full-stack web application for compressing and decompressing files using Huffman Coding, Run-Length Encoding (RLE), and LZ77.
 
-## 🚀 Features
+Upload a file, choose an algorithm, view compression statistics and visualizations, then download the processed file.
 
-### Core Functionality
-- **File Upload**: Support for any file type (text, image, binary) up to 50MB
-- **Multiple Compression Algorithms**:
-  - **Huffman Coding**: Optimal for text files and source code
-  - **Run-Length Encoding (RLE)**: Excellent for images with large uniform areas
-  - **LZ77**: General-purpose compression for mixed content
-- **Compression & Decompression**: Full bidirectional processing
-- **Download Processed Files**: Download compressed or decompressed files
-- **Real-time Statistics**: Compression ratio, file sizes, and processing time
+**Live demo:** https://compresso-psi.vercel.app/  
+**Backend API:** https://compresso-rku9.onrender.com/
 
-### User Experience
-- **Responsive UI**: Clean, minimal design built with React and Tailwind CSS
-- **Dark/Light Mode**: Toggle between themes
-- **Drag & Drop**: Intuitive file upload interface
-- **Algorithm Education**: Detailed information about each compression algorithm
-- **Interactive Charts**: Visual representation of compression statistics
-- **Error Handling**: Comprehensive feedback for unsupported files or processing errors
+## Screenshots
 
-### Technical Features
-- **Modular Architecture**: Clean separation of concerns
-- **Type Safety**: Full TypeScript implementation
-- **API Integration**: RESTful backend services
-- **Real-time Processing**: Efficient file handling and compression
-- **Cross-platform**: Works on all modern browsers
+### Home page
 
-## 🛠 Tech Stack
+![Compresso home page](https://github.com/user-attachments/assets/1bc942c1-062c-4c54-8fd5-16da13cc6164)
 
-### Frontend
-- **React 19** - Modern UI framework
-- **TypeScript** - Type safety and better development experience
-- **Tailwind CSS** - Utility-first CSS framework
-- **Vite** - Fast build tool and development server
-- **Chart.js + React-Chart.js-2** - Data visualization
-- **React Icons** - Beautiful icon library
-- **Axios** - HTTP client for API communication
 
-### Backend
-- **Node.js** - Runtime environment
-- **NestJS** - Progressive Node.js framework
-- **TypeScript** - Server-side type safety
-- **Multer** - File upload handling
-- **Express** - Web framework (underlying NestJS)
+### File Analysis interface
 
-### Compression Algorithms
-- **Custom Implementation**: All algorithms implemented from scratch
-- **Huffman Coding**: Variable-length coding based on character frequency
-- **Run-Length Encoding**: Simple compression for repetitive data
-- **LZ77**: Dictionary-based compression with sliding window
+![Compresso Algorithm Analysis](https://github.com/user-attachments/assets/ea63a033-d6e8-42b2-a3d4-0ffe4da4988d)
 
-## 📁 Project Structure
 
-```
-webdev/
-├── client/                 # React frontend
-│   ├── src/
-│   │   ├── components/     # Reusable UI components
-│   │   │   ├── FileUpload.tsx
-│   │   │   ├── AlgorithmSelector.tsx
-│   │   │   ├── CompressionResults.tsx
-│   │   │   ├── StatsVisualization.tsx
-│   │   │   ├── AlgorithmInfo.tsx
-│   │   │   ├── LoadingSpinner.tsx
-│   │   │   └── ErrorMessage.tsx
-│   │   ├── types/          # TypeScript type definitions
-│   │   ├── utils/          # Utility functions and API client
-│   │   ├── App.tsx         # Main application component
-│   │   └── main.tsx        # Application entry point
-│   ├── package.json
-│   └── vite.config.ts
+## Features
+
+- Upload files up to 50 MB
+- Compress and decompress files
+- Choose between Huffman Coding, RLE, and LZ77
+- View compression ratio, original size, compressed size, and processing time
+- Visualize compression results with charts
+- Download compressed or decompressed files
+- Drag-and-drop upload interface
+- Dark and light mode
+- Algorithm explanations and use-case guidance
+
+## Compression algorithms
+
+| Algorithm | Best for | How it works |
+|---|---|---|
+| Huffman Coding | Text files and source code | Assigns shorter binary codes to more frequent characters |
+| Run-Length Encoding (RLE) | Data with repeated patterns | Replaces consecutive repeated values with a count and value |
+| LZ77 | General-purpose compression | Uses a sliding window to replace repeated sequences with references |
+
+All three algorithms are implemented from scratch in the backend.
+
+## Tech stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS |
+| Charts | Chart.js, React Chart.js 2 |
+| Backend | NestJS, TypeScript, Express, Multer |
+| Compression | Custom Huffman, RLE, and LZ77 implementations |
+
+## Project structure
+
+```text
+.
+├── client/                 # React frontend<img width="1454" height="783" alt="Screenshot 2026-11-30 at 9 11 48 PM" src="https://github.com/user-attachments/assets/6c92c200-13b9-4311-8487-c06717ee9c40" />
+
+│   └── src/
+│       ├── components/
+│       ├── types/
+│       └── utils/
 ├── server/                 # NestJS backend
-│   ├── src/
-│   │   ├── compression/    # Compression algorithms and services
-│   │   │   ├── huffman.service.ts
-│   │   │   ├── rle.service.ts
-│   │   │   ├── lz77.service.ts
-│   │   │   └── compression.service.ts
-│   │   ├── file/           # File handling
-│   │   │   └── upload.controller.ts
-│   │   ├── app.module.ts   # Main application module
-│   │   └── main.ts         # Application bootstrap
-│   └── package.json
+│   └── src/
+│       ├── compression/
+│       ├── file/
+│       ├── app.module.ts
+│       └── main.ts
 └── README.md
 ```
 
-## 🚀 Getting Started
+## Getting started
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- npm or yarn
 
-### Installation
+- Node.js 18 or later
+- npm
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd webdev
-   ```
+### 1. Clone the repository
 
-2. **Install backend dependencies**
-   ```bash
-   cd server
-   npm install
-   ```
-
-3. **Install frontend dependencies**
-   ```bash
-   cd ../client
-   npm install
-   ```
-
-### Running the Application
-
-1. **Start the backend server**
-   ```bash
-   cd server
-   npm run start:dev
-   ```
-   The server will run on `http://localhost:3000`
-
-2. **Start the frontend development server**
-   ```bash
-   cd client
-   npm run dev
-   ```
-   The client will run on `http://localhost:5173`
-
-3. **Open your browser**
-   Navigate to `http://localhost:5173` to use the application
-
-## 📖 How to Use
-
-1. **Upload a File**
-   - Click the upload area or drag and drop a file
-   - Files up to 50MB are supported
-
-2. **Choose Algorithm**
-   - Select from Huffman, RLE, or LZ77
-   - Click the info icon for algorithm details
-
-3. **Compress**
-   - Click "Compress File" to process
-   - View real-time statistics and charts
-
-4. **Download Results**
-   - Download the compressed file
-   - Test decompression to verify integrity
-
-5. **Learn More**
-   - Toggle algorithm information panel
-   - Explore compression statistics visualization
-
-## 🔧 API Endpoints
-
-### File Operations
-- `POST /api/files/compress` - Compress a file
-- `POST /api/files/decompress` - Decompress a file
-- `GET /api/files/download/:type/:filename` - Download processed file
-- `GET /api/files/algorithms` - Get available algorithms and descriptions
-
-### Request/Response Examples
-
-**Compression Request:**
-```javascript
-FormData {
-  file: File,
-  algorithm: "huffman" | "rle" | "lz77"
-}
+```bash
+git clone https://github.com/arnavkirti/Compresso.git
+cd Compresso
 ```
 
-**Compression Response:**
-```javascript
+### 2. Install backend dependencies
+
+```bash
+cd server
+npm install
+```
+
+### 3. Install frontend dependencies
+
+```bash
+cd ../client
+npm install
+```
+
+### 4. Start the backend
+
+From the repository root:
+
+```bash
+cd server
+npm run start:dev
+```
+
+The backend runs at:
+
+```text
+http://localhost:3000
+```
+
+### 5. Start the frontend
+
+In a new terminal, from the repository root:
+
+```bash
+cd client
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:5173
+```
+
+## How to use
+
+1. Open the application.
+2. Drag and drop a file, or click the upload area to select one.
+3. Choose a compression algorithm: Huffman, RLE, or LZ77.
+4. Click **Compress File**.
+5. Review the compression statistics and charts.
+6. Download the compressed file.
+7. Upload the compressed file again and choose decompression to verify the result.
+
+## API endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/files/compress` | Compress an uploaded file |
+| `POST` | `/api/files/decompress` | Decompress a processed file |
+| `GET` | `/api/files/download/:type/:filename` | Download a processed file |
+| `GET` | `/api/files/algorithms` | Get available algorithms and descriptions |
+
+### Compression request
+
+Send a multipart form request with:
+
+| Field | Type | Description |
+|---|---|---|
+| `file` | File | The file to compress |
+| `algorithm` | String | `huffman`, `rle`, or `lz77` |
+
+### Example response
+
+```json
 {
-  success: true,
-  data: {
-    compressedData: "base64-encoded-data",
-    originalSize: 1024,
-    compressedSize: 512,
-    compressionRatio: 50.0,
-    algorithm: "huffman",
-    metadata: {
-      processingTime: 15,
-      tree: { /* huffman tree data */ }
+  "success": true,
+  "data": {
+    "originalSize": 1024,
+    "compressedSize": 512,
+    "compressionRatio": 50.0,
+    "algorithm": "huffman",
+    "metadata": {
+      "processingTime": 15
     }
   }
 }
 ```
 
-## 🧮 Algorithm Details
+## Deployment
 
-### Huffman Coding
-- **Best for**: Text files, source code
-- **Time Complexity**: O(n log n)
-- **Space Complexity**: O(n)
-- **How it works**: Creates variable-length codes based on character frequency
+- **Frontend:** https://compresso-psi.vercel.app/
+- **Backend:** https://compresso-rku9.onrender.com/
 
-### Run-Length Encoding (RLE)
-- **Best for**: Images, data with repetitive patterns
-- **Time Complexity**: O(n)
-- **Space Complexity**: O(1)
-- **How it works**: Replaces consecutive identical bytes with count + value
+## Roadmap
 
-### LZ77
-- **Best for**: General-purpose compression
-- **Time Complexity**: O(n²) worst case, O(n) average
-- **Space Complexity**: O(n)
-- **How it works**: Uses sliding window to find and reference previous occurrences
+- [ ] Add compression benchmarks across file types
+- [ ] Add batch file compression
+- [ ] Add compression history
+- [ ] Add automated tests
+- [ ] Add Docker support
+- [ ] Improve error handling for very large files
 
-## 🎨 Features in Detail
+## Contributing
 
-### User Interface
-- **Modern Design**: Clean, minimal interface with attention to detail
-- **Responsive Layout**: Works perfectly on desktop, tablet, and mobile
-- **Dark Mode**: Toggle between light and dark themes
-- **Accessibility**: Keyboard navigation and screen reader support
+Contributions are welcome.
 
-### File Handling
-- **Drag & Drop**: Intuitive file upload experience
-- **File Validation**: Size and type checking with clear error messages
-- **Progress Feedback**: Loading states and processing indicators
-- **Error Recovery**: Graceful handling of failed operations
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Open a pull request with a clear description
 
-### Data Visualization
-- **Compression Charts**: Doughnut and bar charts for size comparison
-- **Statistics Dashboard**: Key metrics prominently displayed
-- **Performance Metrics**: Processing time and efficiency indicators
-- **Interactive Elements**: Hover effects and tooltips
+## Author
 
-### Educational Content
-- **Algorithm Explanations**: Detailed descriptions of each algorithm
-- **Complexity Analysis**: Time and space complexity information
-- **Pros and Cons**: Advantages and disadvantages of each method
-- **Use Case Guidance**: Recommendations for optimal algorithm selection
-
-### Deployments
-
-1. Frontend: https://compresso-psi.vercel.app/ (Deployed on Vercel)
-2. Backend: https://compresso-rku9.onrender.com (Deployed on Render)
-
-## 🙏 Acknowledgments
-
-- Huffman algorithm implementation based on classic computer science principles
-- LZ77 implementation inspired by the original Lempel-Ziv paper
-- UI design inspired by modern compression tools and file utilities
-- Chart.js for beautiful data visualization
-- Tailwind CSS for rapid UI development
-
----
-
-**Built with ❤️ using React, NestJS, and modern web technologies**
+Built by [Arnav Kirti](https://github.com/arnavkirti).
